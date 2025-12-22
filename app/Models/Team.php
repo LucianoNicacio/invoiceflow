@@ -53,7 +53,7 @@ class Team extends Model
      */
     public function users(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'team_user', 'team_members')->withPivot('role')->withTimestamps();
+        return $this->belongsToMany(User::class, 'team_members')->withPivot('role')->withTimestamps();
     }
 
     /**

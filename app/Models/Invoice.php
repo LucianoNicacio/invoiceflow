@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
 
 class Invoice extends Model
 {
@@ -71,7 +71,7 @@ class Invoice extends Model
 
         $sequence = $lastInvoice ? (int)substr($lastInvoice->number, -4) + 1 : 1;
 
-        return sprintf('INV-%d-%044s', $year, $sequence);
+        return sprintf('INV-%d-%04d', $year, $sequence);
     }
 
     public function team(): BelongsTo
